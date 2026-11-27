@@ -7,7 +7,27 @@ module.exports = async function handler(req, res) {
     try {
       const sql = neon(process.env.DATABASE_URL);
       const rows = await sql`SELECT payload, updated_at FROM public.company_workspace_data WHERE workspace_key = 'salman-7055638097' LIMIT 1`;
-      return res.status(200).json({ data: rows[0]?.payload ?? null, updatedAt: rows[0]?.updated_at ?? null });
+      let payload = rows[0]?.payload ?? null;
+      // One-time migration: replace only the exact old placeholder activity list.
+      const oldActivities = ['خدمات إدارة المشاريع','مقدم خدمات شركات','دراسات واستشارات إدارية','استشارات تطوير المشاريع','الاستشارات والدراسات والبحوث البيئية'];
+      const approvedActivities = [
+        'إعادة تأهيل وهيكلة العمليات الإدارية والمالية والتشغيلية للمنشآت (702014)',
+        'أنشطة الخدمات الإدارية المتكاملة للمكاتب (8211)',
+        'الأنشطة المعمارية الهندسية والخدمات الاستشارية الفنية المتصلة بها (7110)',
+        'تقديم خدمات الاستشارات الإدارية العليا (702017)',
+        'أنشطة الإستشارات البيئية (749033)',
+        'التحقق من صحة الوثائق والمستندات والبيانات (702012)',
+        'أنشطة الخدمات الإدارية المتكاملة للمكاتب (821100)',
+        'تقديم خدمات الاستشارات في مجال السلامة والصحة المهنية (702032)'
+      ];
+      if (payload?.company?.activities?.length === oldActivities.length &&
+          oldActivities.every((activity, index) => payload.company.activities[index] === activity)) {
+        payload = { ...payload, company: { ...payload.company, activities: approvedActivities } };
+        await sql`UPDATE public.company_workspace_data
+          SET payload = ${JSON.stringify(payload)}::jsonb, updated_at = now()
+          WHERE workspace_key = 'salman-7055638097'`;
+      }
+      return res.status(200).json({ data: payload, updatedAt: rows[0]?.updated_at ?? null });
     } catch (error) {
       console.error('workspace read failed', error);
       return res.status(503).json({ error: 'تعذر الاتصال بقاعدة البيانات السحابية' });
