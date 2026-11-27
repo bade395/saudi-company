@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b32"><title>متتبع تأسيس الشركة | سلمان بن صالح الدحيلان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--navy:#101b32;--navy2:#182744;--gold:#c6a45b;--bg:#f4f6fa;--muted:#718096}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tajawal,sans-serif;color:#172033}button,input,select,textarea{font:inherit}
+.top{background:linear-gradient(120deg,#101b32,#203555);color:white;position:relative;overflow:hidden}.top:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff12;border-radius:50%;left:-100px;top:-260px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05}
+.wrap{max-width:1440px;margin:auto;padding:24px}.panel{background:white;border:1px solid #e7ebf2;border-radius:18px;box-shadow:0 5px 24px #17203308}.btn{border:1px solid #e3e8f0;border-radius:11px;padding:9px 14px;font-weight:700;display:inline-flex;align-items:center;gap:7px;cursor:pointer;transition:.18s}.btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px #101b3212}.primary{background:var(--gold);border-color:var(--gold);color:#172033}.dark{background:#182744;color:white;border-color:#182744}.soft{background:#f4f6fa}.danger{color:#b42318;background:#fff4f2;border-color:#ffe0dc}.stat{padding:17px 18px}.stat .num{font-size:27px;font-weight:900;line-height:1.2}.muted{color:#718096}.field{width:100%;border:1px solid #dce2eb;border-radius:10px;padding:10px 12px;background:white;outline:none}.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c6a45b22}.task{border:1px solid #e9edf3;border-radius:13px;padding:14px;background:#fff;display:grid;grid-template-columns:minmax(220px,1.7fr) minmax(100px,.7fr) minmax(90px,.6fr) minmax(110px,.7fr) auto;gap:12px;align-items:center}.task:hover{border-color:#d4c08f}.pill{border-radius:30px;padding:5px 10px;font-size:12px;font-weight:800;white-space:nowrap}.done{background:#e9f8ef;color:#18794e}.progress{background:#fff5df;color:#9a6700}.todo{background:#eef2f7;color:#526176}.bar{height:9px;background:#edf0f5;border-radius:20px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#b38d42,#e3c77f);border-radius:20px}.phase-title{font-weight:900;color:#182744;display:flex;align-items:center;gap:10px}.phase-title:before{content:"";width:4px;height:22px;background:var(--gold);border-radius:8px}.modal{position:fixed;inset:0;background:#0c1729a8;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.modalbox{background:white;border-radius:20px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:22px;box-shadow:0 25px 80px #0004}.toast{position:fixed;bottom:20px;left:20px;background:#172744;color:white;padding:12px 18px;border-radius:12px;z-index:90;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:none}.hide{display:none!important}
+@media(max-width:850px){.wrap{padding:14px}.task{grid-template-columns:1fr 1fr}.task .taskname{grid-column:1/-1}.task .actions{grid-column:1/-1;justify-content:flex-end}.head-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.head-actions .btn{justify-content:center}.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:480px){.stats{grid-template-columns:1fr 1fr!important}.stat .num{font-size:22px}.task{gap:8px;padding:12px}.wrap{padding:10px}}
+@media print{body{background:white}.no-print,.head-actions,.filters,.actions,.editbtn{display:none!important}.wrap{max-width:none;padding:0}.panel{box-shadow:none;break-inside:avoid}.task{break-inside:avoid}.top{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body>
+<header class="top"><div class="wrap relative z-10">
+<div class="flex flex-wrap items-center justify-between gap-5">
+<div><div class="text-xs tracking-widest text-amber-200 mb-2">لوحة متابعة تنفيذية • تأسيس الشركات</div><h1 class="text-2xl md:text-3xl font-black">متتبع تأسيس الشركة</h1><p class="text-blue-100 mt-2">شركة سلمان بن صالح الدحيلان <span class="text-amber-200">| ذات مسؤولية محدودة – شخص واحد</span></p></div>
+<div class="head-actions flex flex-wrap gap-2 no-print">
+<button class="btn primary" onclick="openTask()">＋ إضافة مهمة</button><button class="btn text-white border-white/20 bg-white/10" onclick="exportCSV()">⇩ تصدير CSV</button><button class="btn text-white border-white/20 bg-white/10" onclick="window.print()">▤ طباعة / PDF</button><button class="btn text-white border-white/20 bg-white/10" onclick="openSync()">☁ المزامنة</button>
+</div></div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-7 text-sm">
+<div class="rounded-xl bg-white/10 p-3"><div class="text-blue-100">الرقم الموحد 700</div><b class="text-lg">7055638097</b></div>
+<div class="rounded-xl bg-white/10 p-3"><div class="text-blue-100">توثيق وزارة التجارة</div><b class="text-lg">1518878</b></div>
+<div class="rounded-xl bg-white/10 p-3"><div class="text-blue-100">توثيق وزارة العدل</div><b class="text-lg">48114849</b></div>
+<div class="rounded-xl bg-white/10 p-3"><div class="text-blue-100">الغرفة التجارية</div><b class="text-lg">قيد الإصدار</b></div>
+</div></div></header>
+<main class="wrap">
+<section class="grid grid-cols-2 md:grid-cols-5 gap-3 stats -mt-1">
+<div class="panel stat"><div class="muted text-sm">نسبة الإنجاز</div><div class="num mt-2" id="kProgress">0%</div><div class="bar mt-3"><i id="progressBar" style="width:0%"></i></div></div>
+<div class="panel stat"><div class="muted text-sm">مهام مكتملة</div><div class="num mt-2 text-emerald-700" id="kDone">0</div><div class="text-xs muted mt-1">تم تنفيذها</div></div>
+<div class="panel stat"><div class="muted text-sm">قيد الإجراء</div><div class="num mt-2 text-amber-600" id="kWorking">0</div><div class="text-xs muted mt-1">تحت المتابعة</div></div>
+<div class="panel stat"><div class="muted text-sm">مهام متبقية</div><div class="num mt-2" id="kRemain">0</div><div class="text-xs muted mt-1">لم تبدأ بعد</div></div>
+<div class="panel stat col-span-2 md:col-span-1"><div class="muted text-sm">إجمالي المدفوع</div><div class="num mt-2" id="kPaid">0</div><div class="text-xs muted mt-1">ريال سعودي</div></div>
+</section>
+<section class="panel p-5 mt-5"><div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="font-black text-lg">بيانات المنشأة</h2><p class="muted text-sm mt-1">بيانات التعريف والأنشطة المعتمدة</p></div><span class="pill done">ملف التأسيس</span></div>
+<div class="grid md:grid-cols-2 gap-4 mt-4 text-sm"><div><div class="muted mb-1">الاسم القانوني</div><b>شركة سلمان بن صالح الدحيلان (ذ.م.م)</b></div><div><div class="muted mb-1">الشكل القانوني</div><b>شركة ذات مسؤولية محدودة – شخص واحد</b></div>
+<div class="md:col-span-2"><div class="muted mb-2">الأنشطة</div><div class="flex flex-wrap gap-2"><span class="pill todo">خدمات إدارة المشاريع</span><span class="pill todo">مقدم خدمات شركات</span><span class="pill todo">دراسات واستشارات إدارية</span><span class="pill todo">استشارات تطوير المشاريع</span><span class="pill todo">الاستشارات والدراسات والبحوث البيئية</span></div></div></div></section>
+<section class="panel p-5 mt-5">
+<div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="font-black text-lg">سجل المهام والتكاليف</h2><p class="muted text-sm mt-1">تابع مراحل التأسيس وحدّث حالة كل إجراء وتكلفته الفعلية</p></div><button class="btn primary no-print" onclick="openTask()">＋ مهمة جديدة</button></div>
+<div class="filters flex flex-wrap gap-2 mt-5 no-print"><input class="field flex-1 min-w-44" id="search" placeholder="ابحث عن مهمة..." oninput="render()"><select class="field w-auto min-w-32" id="statusFilter" onchange="render()"><option value="">كل الحالات</option><option value="done">مكتمل</option><option value="working">قيد الإجراء</option><option value="todo">لم يبدأ</option></select><select class="field w-auto min-w-36" id="phaseFilter" onchange="render()"><option value="">كل المراحل</option><option value="phase1">التأسيس النظامي</option><option value="auto">الربط الآلي</option><option value="phase2">المقر والتراخيص</option><option value="phase3">التشغيل والامتثال</option><option value="custom">مهام إضافية</option></select></div>
+<div id="taskGroups" class="mt-5 space-y-6"></div>
+<div id="empty" class="hide text-center muted py-10">لا توجد مهام مطابقة لعملية البحث.</div>
+</section>
+<footer class="text-center text-xs muted py-7">متتبع تأسيس الشركة • يتم حفظ التغييرات تلقائيًا على هذا الجهاز</footer>
+</main>
+<div class="modal" id="taskModal"><div class="modalbox"><div class="flex justify-between items-center mb-5"><h3 class="font-black text-xl" id="modalTitle">إضافة مهمة</h3><button class="btn soft" onclick="closeModal('taskModal')">✕</button></div>
+<form id="taskForm" class="space-y-3" onsubmit="saveTask(event)"><input type="hidden" id="taskId">
+<label class="block text-sm font-bold">اسم المهمة<input class="field mt-1" id="taskName" required maxlength="150" placeholder="اكتب اسم المهمة"></label>
+<label class="block text-sm font-bold">المرحلة<select class="field mt-1" id="taskPhase"><option value="phase1">التأسيس النظامي</option><option value="auto">الربط الآلي</option><option value="phase2">المقر والتراخيص</option><option value="phase3">التشغيل والامتثال</option><option value="custom">مهام إضافية</option></select></label>
+<div class="grid grid-cols-2 gap-3"><label class="block text-sm font-bold">التكلفة التقديرية<input class="field mt-1" id="taskCost" type="number" min="0" step=".01" value="0"></label><label class="block text-sm font-bold">المدفوع فعليًا<input class="field mt-1" id="taskActual" type="number" min="0" step=".01" value="0"></label></div>
+<label class="block text-sm font-bold">الحالة<select class="field mt-1" id="taskStatus"><option value="todo">لم يبدأ</option><option value="working">قيد الإجراء</option><option value="done">مكتمل</option></select></label>
+<label class="block text-sm font-bold">ملاحظات<textarea class="field mt-1" id="taskNotes" rows="3" placeholder="ملاحظات أو رقم طلب أو تفاصيل..."></textarea></label>
+<div class="flex justify-between gap-2 pt-2"><button type="button" class="btn danger" id="deleteBtn" onclick="deleteCurrent()">حذف المهمة</button><div class="flex gap-2"><button type="button" class="btn soft" onclick="closeModal('taskModal')">إلغاء</button><button class="btn primary" type="submit">حفظ المهمة</button></div></div></form></div></div>
+<div class="modal" id="syncModal"><div class="modalbox"><div class="flex justify-between items-center"><h3 class="font-black text-xl">المزامنة السحابية</h3><button class="btn soft" onclick="closeModal('syncModal')">✕</button></div><div class="rounded-xl bg-amber-50 text-amber-900 p-4 mt-4 text-sm leading-7"><b>حالة المزامنة:</b> <span id="syncState">الحفظ المحلي نشط</span><br>يتم حفظ التعديلات تلقائيًا على المتصفح الحالي. لتفعيل المزامنة بين الأجهزة يلزم ربط قاعدة سحابية مجانية وإعداد مفاتيحها؛ لا توجد بيانات اتصال سحابية مضافة لهذا المستودع حتى الآن.</div><div class="flex gap-2 mt-4"><button class="btn dark" onclick="downloadBackup()">تنزيل نسخة احتياطية JSON</button><label class="btn soft cursor-pointer">استيراد نسخة<input type="file" accept="application/json" class="hide" onchange="importBackup(event)"></label></div><p class="text-xs muted mt-4">لا يتطلب التطبيق حساب مستخدم أو شاشة تسجيل دخول.</p></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='salman-company-setup-v1';
+const defaults=[
+{id:'t1',name:'حجز الاسم التجاري',phase:'phase1',cost:200,actual:200,status:'done',notes:'تم اختيار الاسم التجاري وحجزه.'},
+{id:'t2',name:'توثيق عقد التأسيس',phase:'phase1',cost:500,actual:500,status:'done',notes:''},
+{id:'t3',name:'إصدار السجل التجاري والرقم الموحد',phase:'phase1',cost:1200,actual:1200,status:'done',notes:'الرقم الموحد: 7055638097'},
+{id:'t4',name:'ضريبة القيمة المضافة 15%',phase:'phase1',cost:255,actual:255,status:'done',notes:''},
+{id:'t5',name:'الربط الآلي مع هيئة الزكاة والضريبة والجمارك (ZATCA)',phase:'auto',cost:0,actual:0,status:'working',notes:''},
+{id:'t6',name:'الربط الآلي مع التأمينات الاجتماعية (GOSI)',phase:'auto',cost:0,actual:0,status:'working',notes:''},
+{id:'t7',name:'الربط الآلي مع وزارة الموارد البشرية',phase:'auto',cost:0,actual:0,status:'working',notes:''},
+{id:'t8',name:'الربط الآلي مع البريد السعودي (SPL)',phase:'auto',cost:0,actual:0,status:'working',notes:''},
+{id:'t9',name:'الربط الآلي مع اتحاد الغرف التجارية',phase:'auto',cost:1000,actual:0,status:'working',notes:''},
+{id:'t10',name:'إصدار عقد إيجار تجاري للمقر',phase:'phase2',cost:0,actual:0,status:'todo',notes:''},
+{id:'t11',name:'إصدار رخصة بلدي',phase:'phase2',cost:600,actual:0,status:'todo',notes:''},
+{id:'t12',name:'متطلبات الدفاع المدني والسلامة',phase:'phase2',cost:0,actual:0,status:'todo',notes:''},
+{id:'t13',name:'التسجيل في منصة قوى',phase:'phase3',cost:1057,actual:0,status:'todo',notes:''},
+{id:'t14',name:'التسجيل في منصة مدد',phase:'phase3',cost:460,actual:0,status:'todo',notes:''},
+{id:'t15',name:'التسجيل في منصة مقيم',phase:'phase3',cost:0,actual:0,status:'todo',notes:''},
+{id:'t16',name:'فتح الحساب البنكي للمنشأة',phase:'phase3',cost:0,actual:0,status:'todo',notes:''}
+];
+const phases={phase1:'التأسيس النظامي',auto:'الربط الآلي',phase2:'المقر والتراخيص',phase3:'التشغيل والامتثال',custom:'مهام إضافية'};
+let tasks=load();
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return Array.isArray(x)?x:defaults.map(t=>({...t}))}catch{return defaults.map(t=>({...t}))}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(tasks));}
+const money=n=>new Intl.NumberFormat('ar-SA',{maximumFractionDigits:2}).format(Number(n)||0);
+function toast(s){const el=document.getElementById('toast');el.textContent=s;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400)}
+function updateKPIs(){let d=tasks.filter(t=>t.status==='done').length,w=tasks.filter(t=>t.status==='working').length,r=tasks.length-d-w,p=tasks.length?Math.round(d/tasks.length*100):0,paid=tasks.reduce((a,t)=>a+(+t.actual||0),0);document.getElementById('kProgress').textContent=p+'%';document.getElementById('progressBar').style.width=p+'%';document.getElementById('kDone').textContent=d;document.getElementById('kWorking').textContent=w;document.getElementById('kRemain').textContent=r;document.getElementById('kPaid').textContent=money(paid)}
+function render(){updateKPIs();const q=document.getElementById('search').value.trim().toLowerCase(),sf=document.getElementById('statusFilter').value,pf=document.getElementById('phaseFilter').value;const filtered=tasks.filter(t=>(!q||(t.name+' '+(t.notes||'')).toLowerCase().includes(q))&&(!sf||t.status===sf)&&(!pf||t.phase===pf));const host=document.getElementById('taskGroups');host.innerHTML='';document.getElementById('empty').classList.toggle('hide',filtered.length>0);
+Object.entries(phases).forEach(([phase,title])=>{const items=filtered.filter(t=>t.phase===phase);if(!items.length)return;const section=document.createElement('section');section.innerHTML='<div class="phase-title mb-3">'+title+' <span class="pill todo">'+items.length+' مهام</span></div><div class="space-y-2"></div>';const list=section.querySelector('.space-y-2');items.forEach(t=>{const row=document.createElement('div');row.className='task';const status=t.status==='done'?'<span class="pill done">مكتمل</span>':t.status==='working'?'<span class="pill progress">قيد الإجراء</span>':'<span class="pill todo">لم يبدأ</span>';row.innerHTML='<div class="taskname min-w-0"><div class="font-bold">'+esc(t.name)+'</div>'+(t.notes?'<div class="text-xs muted mt-1">'+esc(t.notes)+'</div>':'')+'</div><div><div class="text-xs muted">الحالة</div><div class="mt-1">'+status+'</div></div><div><div class="text-xs muted">التقديري</div><b>'+money(t.cost)+' ر.س</b></div><div><div class="text-xs muted">المدفوع</div><b>'+money(t.actual)+' ر.س</b></div><div class="actions flex gap-1 items-center"><button class="btn soft text-sm" title="تغيير الحالة" onclick="cycleStatus(\\''+t.id+'\\')">↻</button><button class="btn soft text-sm editbtn" onclick="editTask(\\''+t.id+'\\')">تعديل</button></div>';list.appendChild(row)});host.appendChild(section)})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openTask(){document.getElementById('taskForm').reset();document.getElementById('taskId').value='';document.getElementById('taskCost').value=0;document.getElementById('taskActual').value=0;document.getElementById('modalTitle').textContent='إضافة مهمة';document.getElementById('deleteBtn').classList.add('hide');document.getElementById('taskModal').classList.add('show')}
+function editTask(id){const t=tasks.find(x=>x.id===id);if(!t)return;document.getElementById('taskId').value=t.id;document.getElementById('taskName').value=t.name;document.getElementById('taskPhase').value=t.phase;document.getElementById('taskCost').value=t.cost||0;document.getElementById('taskActual').value=t.actual||0;document.getElementById('taskStatus').value=t.status;document.getElementById('taskNotes').value=t.notes||'';document.getElementById('modalTitle').textContent='تعديل المهمة';document.getElementById('deleteBtn').classList.remove('hide');document.getElementById('taskModal').classList.add('show')}
+function saveTask(e){e.preventDefault();const id=document.getElementById('taskId').value;const t={id:id||'t'+Date.now(),name:document.getElementById('taskName').value.trim(),phase:document.getElementById('taskPhase').value,cost:Math.max(0,+document.getElementById('taskCost').value||0),actual:Math.max(0,+document.getElementById('taskActual').value||0),status:document.getElementById('taskStatus').value,notes:document.getElementById('taskNotes').value.trim()};if(id)tasks=tasks.map(x=>x.id===id?t:x);else tasks.push(t);persist();render();closeModal('taskModal');toast('تم حفظ المهمة')}
+function deleteCurrent(){const id=document.getElementById('taskId').value;if(!id||!confirm('هل تريد حذف هذه المهمة؟'))return;tasks=tasks.filter(t=>t.id!==id);persist();render();closeModal('taskModal');toast('تم حذف المهمة')}
+function cycleStatus(id){const t=tasks.find(x=>x.id===id);if(!t)return;t.status=({todo:'working',working:'done',done:'todo'})[t.status];persist();render();toast('تم تحديث حالة المهمة')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function openSync(){document.getElementById('syncModal').classList.add('show')}
+function exportCSV(){const rows=[['المهمة','المرحلة','الحالة','التكلفة التقديرية','المدفوع فعليًا','الملاحظات'],...tasks.map(t=>[t.name,phases[t.phase],{done:'مكتمل',working:'قيد الإجراء',todo:'لم يبدأ'}[t.status],t.cost,t.actual,t.notes||''])];const csv='\\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\\r\\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='متابعة-تأسيس-الشركة.csv';a.click();URL.revokeObjectURL(a.href)}
+function downloadBackup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,tasks},null,2)],{type:'application/json'}));a.download='نسخة-احتياطية-تأسيس-الشركة.json';a.click();URL.revokeObjectURL(a.href)}
+function importBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!Array.isArray(x.tasks))throw Error();tasks=x.tasks;persist();render();closeModal('syncModal');toast('تم استيراد النسخة الاحتياطية')}catch{alert('الملف غير صالح')}};r.readAsText(f)}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+render();
+</script></body></html>
