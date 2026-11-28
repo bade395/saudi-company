@@ -4,6 +4,10 @@ module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store, max-age=0');
   res.setHeader('Vary', 'Authorization');
   if (req.method === 'GET') {
+    const suppliedToken = req.headers['x-admin-token'];
+    if (suppliedToken && (!process.env.ADMIN_TOKEN || suppliedToken !== process.env.ADMIN_TOKEN)) {
+      return res.status(401).json({ error: 'رمز الإدارة غير صحيح' });
+    }
     try {
       const sql = neon(process.env.DATABASE_URL);
       const rows = await sql`SELECT payload, updated_at FROM public.company_workspace_data WHERE workspace_key = 'salman-7055638097' LIMIT 1`;
