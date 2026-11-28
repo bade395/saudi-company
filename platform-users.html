@@ -22,19 +22,25 @@ function render(){
  const rows=all.filter(p=>(p.platform_name+' '+p.login_url+' '+p.username).toLowerCase().includes(q));
  document.getElementById('count').textContent=all.length;
  document.getElementById('visible').textContent=rows.length;
- document.getElementById('tableBody').innerHTML=rows.length?rows.map((p,i)=>'<tr><td>'+(i+1)+'</td><td class="platform-name">'+esc(p.platform_name)+'</td><td><a class="url" href="'+esc(p.login_url)+'" target="_blank" rel="noopener noreferrer">'+esc(p.login_url)+'</a><button class="copy" onclick="copyText('+JSON.stringify(p.login_url)+')">نسخ</button></td><td class="credential">'+esc(p.username)+'<button class="copy" onclick="copyText('+JSON.stringify(p.username)+')">نسخ</button></td><td class="credential">'+esc(p.password)+'<button class="copy" onclick="copyText('+JSON.stringify(p.password)+')">نسخ</button></td></tr>').join(''):'<tr><td colspan="5" class="empty">لا توجد نتائج مطابقة</td></tr>';
+ document.getElementById('tableBody').innerHTML=rows.length?rows.map((p,i)=>'<tr><td>'+(i+1)+'</td><td class="platform-name">'+esc(p.platform_name)+'</td><td><a class="url" href="'+esc(p.login_url)+'" target="_blank" rel="noopener noreferrer">'+esc(p.login_url)+'</a><button class="copy" onclick="copyText(decodeURIComponent(\''+encodeURIComponent(p.login_url)+'\'))">نسخ</button></td><td class="credential">'+esc(p.username)+'<button class="copy" onclick="copyText(decodeURIComponent(\''+encodeURIComponent(p.username)+'\'))">نسخ</button></td><td class="credential">'+esc(p.password)+'<button class="copy" onclick="copyText(decodeURIComponent(\''+encodeURIComponent(p.password)+'\'))">نسخ</button></td></tr>').join(''):'<tr><td colspan="5" class="empty">لا توجد نتائج مطابقة</td></tr>';
 }
-async function loadPlatforms(){
- const host=document.getElementById('content');host.innerHTML='<div class="empty">جارٍ تحديث البيانات...</div>';
+async function loadPlatforms(silent=false){
+ const host=document.getElementById('content');
+ if(!silent)host.innerHTML='<div class="empty">جارٍ تحميل بيانات المنصات...</div>';
  try{
   if(!key)throw new Error('رابط المشاركة غير مكتمل. اطلب رابطًا جديدًا من مدير المنصات.');
   const r=await fetch('/api/platform-users?key='+encodeURIComponent(key),{cache:'no-store'});
   if(r.status===403)throw new Error('رابط المشاركة غير صالح أو تم إيقافه. اطلب رابطًا جديدًا من مدير المنصات.');
   if(!r.ok)throw new Error('تعذر تحميل البيانات السحابية حاليًا.');
-  const d=await r.json();all=Array.isArray(d.platforms)?d.platforms:[];
-  host.innerHTML='<section class="stats"><div class="stat"><span>إجمالي المنصات</span><b id="count">'+all.length+'</b></div><div class="stat"><span>النتائج المعروضة</span><b id="visible">'+all.length+'</b></div><div class="stat"><span>آخر مزامنة</span><b style="font-size:16px">مباشرة من السحابة</b></div></section><section class="panel"><div class="toolbar"><input id="search" class="field search" placeholder="ابحث باسم المنصة أو المستخدم..." oninput="render()"><span class="notice">بيانات محدثة من آخر حفظ في صفحة الإدارة</span></div><div class="table-wrap"><table><thead><tr><th>#</th><th>اسم المنصة</th><th>رابط الدخول</th><th>اسم المستخدم</th><th>كلمة المرور</th></tr></thead><tbody id="tableBody"></tbody></table></div><div class="notice">تنبيه: امتلاك رابط المشاركة يمنح حق مشاهدة بيانات الدخول المعروضة هنا؛ لا تعِد توجيهه خارج أعضاء مجلس الإدارة المخولين.</div></section>';
+  const d=await r.json(),next=Array.isArray(d.platforms)?d.platforms:[];
+  if(silent&&JSON.stringify(next)===JSON.stringify(all))return;
+  const previousQuery=document.getElementById('search')?.value||'';
+  all=next;
+  host.innerHTML='<section class="stats"><div class="stat"><span>إجمالي المنصات</span><b id="count">'+all.length+'</b></div><div class="stat"><span>النتائج المعروضة</span><b id="visible">'+all.length+'</b></div><div class="stat"><span>آخر مزامنة</span><b style="font-size:16px">تحديث تلقائي كل 15 ثانية</b></div></section><section class="panel"><div class="toolbar"><input id="search" class="field search" placeholder="ابحث باسم المنصة أو المستخدم..." oninput="render()"><span class="notice">بيانات محدثة من آخر حفظ في صفحة الإدارة</span></div><div class="table-wrap"><table><thead><tr><th>#</th><th>اسم المنصة</th><th>رابط الدخول</th><th>اسم المستخدم</th><th>كلمة المرور</th></tr></thead><tbody id="tableBody"></tbody></table></div><div class="notice">تنبيه: امتلاك رابط المشاركة يمنح حق مشاهدة بيانات الدخول المعروضة هنا؛ لا تعِد توجيهه خارج أعضاء مجلس الإدارة المخولين.</div></section>';
+  document.getElementById('search').value=previousQuery;
   render();
- }catch(e){host.innerHTML='<section class="error"><h2>تعذر فتح صفحة اليوزارات</h2><p>'+esc(e.message)+'</p></section>'}
+ }catch(e){if(!silent)host.innerHTML='<section class="error"><h2>تعذر فتح صفحة اليوزارات</h2><p>'+esc(e.message)+'</p></section>'}
 }
 loadPlatforms();
+setInterval(()=>loadPlatforms(true),15000);
 </script></body></html>
