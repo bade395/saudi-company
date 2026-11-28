@@ -34,6 +34,8 @@
 <div class="footer">صفحة عرض بيانات الوصول • تتم مزامنة التحديثات تلقائياً من إدارة المنصات</div></main><div id="toast" class="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg><span id="toastText">تم النسخ بنجاح</span></div>
 <script>
 const SHARE_KEY=new URLSearchParams(location.search).get('key')||'';
+const dashboardShareMode=sessionStorage.getItem('dashboardShareMode')==='1';
+if(!SHARE_KEY&&dashboardShareMode){location.replace('./?view=1')}
 let adminToken=sessionStorage.getItem('platformAdminToken')||'',all=[],mode=SHARE_KEY?'public':'admin',sortAsc=true,refreshTimer=null,visiblePasswords=new Set(),lastSync=null;
 const LOGOS=[
  {match:['التأمينات الاجتماعية','gosi'],src:'https://assets.gosi.gov.sa/v2/media/Group_1984080247_1bc9af584a.svg',alt:'الشعار الرسمي للتأمينات الاجتماعية'},
