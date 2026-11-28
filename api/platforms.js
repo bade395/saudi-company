@@ -38,8 +38,8 @@ module.exports = async function handler(req, res) {
         password: String(p.password || '').slice(0, 2000),
         sort_order: i + 1
       }));
-      if (clean.some(p => !p.platform_name || !/^https:\/\//i.test(p.login_url))) {
-        return res.status(400).json({ error: 'كل منصة تحتاج اسمًا ورابط HTTPS صحيحًا' });
+      if (clean.some(p => !p.platform_name || (p.login_url && !/^https:\/\//i.test(p.login_url)))) {
+        return res.status(400).json({ error: 'اسم المنصة مطلوب، والرابط إن وُجد يجب أن يكون HTTPS صحيحًا' });
       }
       await sql`INSERT INTO public.company_platforms_workspace (workspace_key, payload, updated_at)
         VALUES ('salman-7055638097', ${JSON.stringify(clean)}::jsonb, now())
